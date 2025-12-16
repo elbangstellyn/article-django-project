@@ -1,0 +1,113 @@
+{% extends 'base.html'%}
+{% block content %}
+
+<style>
+    form{
+        width: 50%;
+        height: 80vh;
+        border: 2px solid green;
+        display: flex;
+        flex-direction: column;
+        border-radius: .6rem;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+
+    }
+
+    .btn{
+        padding: 1rem;
+        border-radius: .5rem;
+        color: white;
+        background: green;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+        border: none;
+        cursor: pointer;
+        transition: 1s ease;
+    }
+
+    .btn:hover{
+        transform: translatey(-10px);
+    }
+
+    p{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    p input{
+        width: 30%;
+        outline: none;
+        height: 7vh;
+        border-radius: .5rem;
+        border: 1px solid grey;
+         box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+         padding: .5rem;
+
+    }
+
+    p input:focus{
+        border: 2px solid green;
+    }
+
+    p select{
+        width: 30%;
+        outline: none;
+        height: 7vh;
+        border-radius: .5rem;
+         cursor: pointer;
+          box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+    }
+
+     p select:focus{
+        border: 2px solid green;
+    }
+
+    option{
+        background: green;
+        border: none;
+        color: white;
+        outline: none;
+         cursor: pointer;
+    }
+
+    p textarea{
+        padding: 1rem;
+        border-radius: .5rem;
+         box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+         outline: none;
+    }
+
+     p textarea:focus{
+        border: 2px solid green;
+    }
+
+    .cover1{
+        width: 100%;
+        height: 100vh;
+         display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+
+    }
+
+    h1{
+        {% comment %} font-weight:bold; {% endcomment %}
+        {% comment %} text-shadow: 0 4px 14px rgba(0,0,0,0.5) {% endcomment %}
+    }
+</style>
+<div class='cover1'>
+<h1> New Post </h1>
+<form action='' method='post'>{% csrf_token %}
+    {{form.as_p}}
+    <input type='submit' value='save' class='btn'>
+</form>
+</div>
+{% endblock %}

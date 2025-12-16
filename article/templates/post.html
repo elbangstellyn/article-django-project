@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content%}
+<style>
+    .artpost{
+        width: 30%;
+        height: 300px;
+        border: 2px solid green;
+        border-radius: .5rem;
+        text-align: center;
+        padding: 1rem;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+        margin: .6rem;
+        overflow: hidden;
+
+        
+    }
+
+    .cover{
+        display: flex;
+        {% comment %} justify-content: space-around; {% endcomment %}
+        width: 100%;
+        {% comment %} background: red; {% endcomment %}
+        flex-wrap: wrap;
+    }
+
+    .no-article{
+        width: 100%;
+        text-align: center;
+        margin-top: 1rem;
+    }
+
+    h1 a{
+        font-weight: bold;
+        text-transform: uppercase;
+        color: green;
+    }
+
+    {% comment %} P{
+        background: red;
+        padding: 1rem;
+    } {% endcomment %}
+</style>
+<div class='cover'>
+{% for arts in art%}
+<div class='artpost'>
+<h1><a href={% url 'detail' arts.pk%}>{{arts.title}}</a></h1>
+<h3>{{arts.authur}}</h3>
+<p>{{arts.body|truncatewords:30}}</p>
+</div>
+{% empty %}
+<div class='no-article'>
+<h1>no available article</h1>
+</div>
+
+ {% endfor %}
+</div>
+
+
+{% endblock%}

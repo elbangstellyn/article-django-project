@@ -1,0 +1,39 @@
+{% extends 'base.html'%}
+
+{% block content %}
+
+<style>
+    .btn{
+    width: 15%;
+    height: 7vh;
+     padding: 1rem;
+     border-radius: .5rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+      border: none;
+      cursor: pointer;
+      transition: 1s ease;
+      background: green;
+      color: white;
+}
+
+.btn:hover{
+    transform: translatey(-8px);
+}
+
+form{
+    width: 50%;
+    height: 12vh;
+    {% comment %} background: red; {% endcomment %}
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+</style>
+<h1> Delete post </h1>
+<form action='' method='post'>{%csrf_token%}
+
+<p> are you sure you want to delete <b>'{{p.title}}'</b>?</p>
+<input type='submit' value='confirm' class='btn'>
+</form>
+
+{% endblock %}

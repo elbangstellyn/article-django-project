@@ -1,0 +1,90 @@
+{% extends 'base.html'%}
+
+{% block content %}
+<style>
+    .detail_content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 80vh;
+    }
+    .detail_cover{
+        width: 50%;
+        height: 50%;
+        border: 2px solid green;
+        text-align: center;
+        padding: 1rem;
+        border-radius: .6rem;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+        cursor: pointer;
+        transition: 1s ease;
+        overflow: hidden;
+    }
+
+    .detail_cover:hover{
+        background: green;
+        color: white;
+        transform: scale(1.2);
+        border: 2px solid white;
+        box-shadow: 0 4px 14px rgba(10, 132, 45, 0.5)
+    }
+
+    {% comment %} p{
+        max-width: 30%;
+    } {% endcomment %}
+
+    h1{
+        font-weight: bold;
+        font-size: 3rem;
+        text-shadow: 0 4px 14px rgba(31, 197, 95, 0.5);
+        text-transform: uppercase;
+        color: green;
+    }
+
+    .links{
+        width: 20%;
+        height: 6vh;
+        border-radius: .5rem;
+        margin-bottom: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+    }
+
+    .links a{
+        width: 50%;
+        height: 100%;
+        text-align: center;
+        {% comment %} background: red; {% endcomment %}
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: .5rem;
+        text-decoration: none;
+        transition: 1s ease;
+        color: green;
+        
+    }
+
+    .links a:hover{
+        background: green;
+        color: white;
+         box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+    }
+</style>
+
+<div class='detail_content'>
+    <div class='detail_cover'>
+    <h1>{{article.title}}</h1>
+    <p>{{article.body}}</p>
+    </div>
+</div>
+<div class='links'>
+<a href={% url 'update' article.pk%}>Edit</a>
+<a href={% url 'delete' article.pk%}>Delete</a>
+</div>
+
+{% endblock %}
